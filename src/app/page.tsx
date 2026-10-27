@@ -3,7 +3,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { Nav, Footer, VerifiedTick } from "@/components/ui";
 import { JsonLd, orgJsonLd, websiteJsonLd, serviceJsonLd, faqJsonLd, CITIES, citySlug } from "@/lib/seo";
-import { STORIES, TESTIMONIALS, type Testimonial } from "@/lib/stories";
+import { STORIES, type Testimonial } from "@/lib/stories";
 import LiveDemo from "@/components/LiveDemo";
 import StatBand from "@/components/StatBand";
 import ScrollReveal from "@/components/ScrollReveal";
@@ -11,7 +11,7 @@ import ScrollReveal from "@/components/ScrollReveal";
 const FAQS = [
   { q: "Is PawsPair available in my city?", a: "Yes — PawsPair connects verified pet parents across Bengaluru, Mumbai, Delhi, Pune, Hyderabad, Chennai and more, with new cities added regularly." },
   { q: "How do I find a companion for my dog or cat?", a: "Create a verified profile, set your intent to ‘family planning’, and PawScore matching shows health-checked, compatible pets near you. All family planning follows AWBI guidelines and the Prevention of Cruelty to Animals Act, 1960." },
-  { q: "Is PawsPair safe?", a: "Every member completes identity verification before they can browse profiles. Conversations are encrypted, you can report or block anyone, and PawsPair is compliant with the Digital Personal Data Protection (DPDP) Act, 2023." },
+  { q: "Is PawsPair safe?", a: "Every member submits a government-ID reference and a verified email address at signup, and we store only a masked reference — never a full ID number. Full third-party ID verification is being rolled out during our beta, so treat the blue tick as ‘ID submitted’, not ‘ID confirmed’, and always follow our Safety Centre guidance when meeting someone. Conversations are encrypted, you can report or block anyone, and PawsPair is compliant with the Digital Personal Data Protection (DPDP) Act, 2023." },
   { q: "Is PawsPair free to use?", a: "Yes — the Sniff plan is free forever and includes a verified profile, daily matches and encrypted chat. Paid plans (Fetch and Pedigree) add unlimited matches and family-planning tools." },
   { q: "Can I find playdates and friends, not just family planning?", a: "Absolutely. Most members use PawsPair for safe playdates and lifelong friendships for their dogs and cats — choose your intent when you sign up." },
 ];
@@ -30,7 +30,12 @@ export default async function Home() {
     name: s.name, pet: s.petName, city: s.city || "", avatar: "", rating: s.rating,
     quote: s.story.length > 150 ? s.story.slice(0, 150).trim() + "…" : s.story,
   }));
-  const testimonials = [...realTestimonials, ...TESTIMONIALS].slice(0, Math.max(6, realTestimonials.length));
+  // Only genuine, member-submitted and admin-approved stories appear here.
+  // Curated filler quotes were removed deliberately: presenting invented
+  // testimonials as member feedback is a misleading commercial claim under the
+  // Consumer Protection Act, 2019 and the ASCI code. If there are none yet,
+  // the whole section is hidden rather than padded.
+  const testimonials = realTestimonials;
 
   return (
     <>
@@ -44,7 +49,7 @@ export default async function Home() {
         <span className="hero-blob b3" aria-hidden />
         <div className="container" style={{ display: "grid", gridTemplateColumns: "1.1fr .9fr", gap: 40, alignItems: "center" }}>
           <div className="hero-anim">
-            <span className="eyebrow">★ Verified members only · DPDP-compliant</span>
+            <span className="eyebrow">★ Invite-only beta · DPDP-compliant</span>
             <h1 className="h-hero" style={{ marginBottom: 16 }}>
               Every pet deserves a <span className="text-grad">best friend</span>
             </h1>
@@ -58,7 +63,7 @@ export default async function Home() {
               <Link href="/login" className="btn btn-ghost btn-lg">Log in</Link>
             </div>
             <div className="row" style={{ marginTop: 24, gap: 18 }}>
-              <span className="badge-verified"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg> ID verification</span>
+              <span className="badge-verified"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg> ID collected at signup</span>
               <span className="badge-verified"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg> Encrypted &amp; secure</span>
               <span className="badge-verified"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg> DPDP Act 2023</span>
             </div>
@@ -118,14 +123,17 @@ export default async function Home() {
       <section className="section" style={{ paddingTop: 0 }} data-reveal>
         <div className="container">
           <div className="spread" style={{ marginBottom: 14 }}>
-            <h2 className="h-sec" style={{ fontSize: "1.5rem" }}>Loved by pet parents across India 🐾</h2>
-            <span className="chip honey">1.2L+ verified members</span>
+            <h2 className="h-sec" style={{ fontSize: "1.5rem" }}>Built for pet parents across India 🐾</h2>
+            <span className="chip honey">Now in open beta</span>
           </div>
           <div className="memberstrip">
             {["dog-simba", "cat-luna", "dog-rocky", "cat-misha", "dog-leo", "cat-nova"].map((p) => (
-              <div className="m" key={p}><img src={`/pets/${p}.jpg`} alt="A verified PawsPair member" loading="lazy" /></div>
+              <div className="m" key={p}><img src={`/pets/${p}.jpg`} alt="Illustrative pet profile photo" loading="lazy" /></div>
             ))}
           </div>
+          <p className="muted" style={{ fontSize: ".82rem", marginTop: 10 }}>
+            Profile images shown are illustrative examples, not real members.
+          </p>
         </div>
       </section>
 
@@ -136,7 +144,11 @@ export default async function Home() {
             <span className="eyebrow">Happy Tails 🐾</span>
             <h2 className="h-sec">Little stories, big hearts</h2>
             <p className="lead" style={{ maxWidth: 600, margin: "8px auto 0" }}>
-              Heart-warming tales of pets who found their person, their playmate, or their whole pack on PawsPair.
+              The kind of friendships PawsPair is built to create — illustrative stories, written by us,
+              showing how a match is meant to work.
+            </p>
+            <p className="muted" style={{ fontSize: ".82rem", marginTop: 8 }}>
+              Illustrative examples, not real member accounts.
             </p>
           </div>
           <div className="grid g3 grid-stagger">
@@ -160,7 +172,8 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Testimonials — auto-scrolling social proof */}
+      {/* Testimonials — real approved member submissions only; hidden until there are some */}
+      {testimonials.length > 0 && (
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container">
           <div className="center" style={{ marginBottom: 22 }}>
@@ -185,6 +198,7 @@ export default async function Home() {
           </div>
         </div>
       </section>
+      )}
 
       {/* Newsletter CTA */}
       <section className="section" style={{ paddingTop: 0 }} data-reveal>
@@ -209,7 +223,7 @@ export default async function Home() {
             energy and intent, and our PawScore™ matching surfaces compatible dogs and cats nearby — sorted by best match or distance.
           </p>
           <p className="muted" style={{ marginBottom: 12 }}>
-            Every member is identity-verified, so you can focus on the joy of the match instead of worrying about fakes. Ethical
+            Every member signs up with a government-ID reference and a verified email, and our Safety Centre shows you how to meet safely. Ethical
             family-planning (litter) listings follow <strong>AWBI guidelines</strong> and the PCA Act, 1960, and your data is protected under the
             <strong> DPDP Act, 2023</strong>. Live in {CITIES.slice(0, 6).join(", ")} and beyond.
           </p>

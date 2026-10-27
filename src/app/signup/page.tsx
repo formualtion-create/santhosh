@@ -3,13 +3,13 @@ import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { Nav, Footer } from "@/components/ui";
 import LocationPicker from "@/components/LocationPicker";
-import { betaInviteRequired } from "@/lib/beta";
+import { betaInviteRequired, checkBetaCode } from "@/lib/beta";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Create your pet's profile — Join PawsPair",
   description:
-    "Sign up free to PawsPair, India's verified pet matchmaking app. Add your dog or cat, get identity-verified, and find safe playdates, friends and family planning matches near you.",
+    "Sign up free to PawsPair, India's pet matchmaking app. Add your dog or cat, complete ID and email signup, and find safe playdates, friends and family planning matches near you.",
   alternates: { canonical: "/signup" },
 };
 
@@ -18,6 +18,9 @@ export default async function Signup(props: { searchParams: Promise<{ error?: st
   const user = await getCurrentUser();
   if (user) redirect("/dashboard");
   const prefillCode = (searchParams.invite || "").trim();
+  // Only claim the code is good if it actually validates. Confirming any
+  // ?invite= value sent testers through the whole form before failing at submit.
+  const prefillValid = prefillCode ? checkBetaCode(prefillCode) : false;
 
   return (
     <>
@@ -40,7 +43,14 @@ export default async function Signup(props: { searchParams: Promise<{ error?: st
                 <div className="field" style={{ margin: 0 }}>
                   <label htmlFor="betaCode">Beta invite code *</label>
                   <input id="betaCode" name="betaCode" required autoComplete="off" placeholder="Enter your code" defaultValue={prefillCode} />
-                  {prefillCode && <p className="hint" style={{ marginTop: 6, color: "var(--success)" }}>✓ Invite code applied — you&apos;re good to go.</p>}
+                  {prefillCode && prefillValid && (
+                    <p className="hint" style={{ marginTop: 6, color: "var(--success)" }}>✓ Invite code applied — you&apos;re good to go.</p>
+                  )}
+                  {prefillCode && !prefillValid && (
+                    <p className="hint" style={{ marginTop: 6, color: "var(--danger)" }}>
+                      That invite code isn&apos;t valid. Check the link you were sent, or enter your code above.
+                    </p>
+                  )}
                 </div>
               </div>
             )}

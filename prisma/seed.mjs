@@ -65,6 +65,20 @@ async function main() {
     return;
   }
 
+  // Hard safety net. The sentinel above only protects a DB that still holds the
+  // demo set — so the moment the demo accounts are cleared for launch, a re-run
+  // would fall through to the deleteMany() block below and destroy real users.
+  // Refuse to wipe any database that contains accounts we did not seed.
+  const demoEmails = [...members.map((m) => m.email), "admin@pawspair.in", "pending@example.com"];
+  const realUsers = await prisma.user.count({ where: { email: { notIn: demoEmails } } });
+  if (realUsers > 0 && process.env.SEED_FORCE !== "1") {
+    console.log(
+      `Refusing to seed: ${realUsers} non-demo account(s) present. ` +
+      `This seed deletes all users. Set SEED_FORCE=1 only if you intend to destroy them.`
+    );
+    return;
+  }
+
   await prisma.message.deleteMany();
   await prisma.match.deleteMany();
   await prisma.like.deleteMany();
@@ -186,9 +200,9 @@ async function main() {
   // Community Happy Tail submissions (a couple approved + featured, one pending for the admin queue)
   await prisma.storySubmission.createMany({
     data: [
-      { name: "Farah K.", petName: "Pepper", species: "Dog", city: "Hyderabad", rating: 5, status: "APPROVED", featured: true, story: "Pepper was a lockdown puppy who'd never met another dog. Within a week on PawsPair she had three playdate buddies in our colony. Watching her learn to play is the best thing I've seen all year." },
-      { name: "Rohit & Tara", petName: "Biscuit", species: "Dog", city: "Mumbai", rating: 5, status: "APPROVED", story: "We were nervous about a senior-dog friend for our anxious rescue. The verification and the calm filter made it stress-free. Biscuit finally sleeps through the night." },
-      { name: "Aishwarya M.", petName: "Mochi", species: "Cat", city: "Bengaluru", rating: 5, status: "APPROVED", story: "Even as a cat parent I felt welcome. Mochi has a little window-buddy across the street now and they 'chat' through the glass every morning. So wholesome." },
+      { name: "Farah K.", petName: "Pepper", species: "Dog", city: "Hyderabad", rating: 5, status: "PENDING", story: "Pepper was a lockdown puppy who'd never met another dog. Within a week on PawsPair she had three playdate buddies in our colony. Watching her learn to play is the best thing I've seen all year." },
+      { name: "Rohit & Tara", petName: "Biscuit", species: "Dog", city: "Mumbai", rating: 5, status: "PENDING", story: "We were nervous about a senior-dog friend for our anxious rescue. The verification and the calm filter made it stress-free. Biscuit finally sleeps through the night." },
+      { name: "Aishwarya M.", petName: "Mochi", species: "Cat", city: "Bengaluru", rating: 5, status: "PENDING", story: "Even as a cat parent I felt welcome. Mochi has a little window-buddy across the street now and they 'chat' through the glass every morning. So wholesome." },
       { name: "Karthik V.", petName: "Simba", species: "Dog", city: "Chennai", rating: 5, status: "PENDING", story: "Found the perfect beach-walk friend for my Lab within two days. Genuinely safe and genuinely fun — submitting our story so others give it a try!" },
     ],
   });
@@ -215,7 +229,7 @@ async function main() {
   });
 
   console.log(`Seeded ${members.length} members + 1 admin + 1 pending, 2 matches, 2 messages, 3 reviews, ${SERVICES.length} services, 4 story submissions, 14 events.`);
-  console.log("Demo: ananya@example.com / password123  ·  admin@pawspair.in / admin12345");
+  console.log("Demo accounts seeded with random passwords. Admin password comes from ADMIN_SEED_PASSWORD.");
 }
 
 main().catch((e) => { console.error(e); process.exit(1); }).finally(() => prisma.$disconnect());

@@ -33,9 +33,6 @@ export default async function Login(props: { searchParams: Promise<{ error?: str
               New here? <Link href="/signup" className="text-acc" style={{ fontWeight: 700 }}>Create a profile</Link>
             </p>
           </form>
-          <p className="center muted" style={{ marginTop: 14, fontSize: ".85rem" }}>
-            Tip: seeded demo login — <b>ananya@example.com</b> / <b>password123</b>
-          </p>
         </div>
       </section>
       <Footer />

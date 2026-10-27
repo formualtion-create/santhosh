@@ -102,11 +102,10 @@ export function getStory(slug: string) {
 // Short one-line testimonials for the homepage social-proof strip.
 export type Testimonial = { name: string; pet: string; city: string; avatar: string; rating: number; quote: string };
 
-export const TESTIMONIALS: Testimonial[] = [
-  { name: "Ananya R.", pet: "Simba", city: "Bengaluru", avatar: "/pets/dog-simba.jpg", rating: 5, quote: "Simba finally has a best friend two streets away. PawsPair felt safe from the very first hello." },
-  { name: "Sneha I.", pet: "Luna", city: "Chennai", avatar: "/pets/cat-luna.jpg", rating: 5, quote: "My rescue was so shy. The calm-energy filter found her the gentlest little friend. I'm so grateful." },
-  { name: "Dr. Meera K.", pet: "Coco", city: "Delhi", avatar: "/pets/dog-coco.jpg", rating: 5, quote: "As a vet, the health badges and AWBI-aligned guidance won me over. Family planning done responsibly." },
-  { name: "Vikram S.", pet: "Rocky", city: "Pune", avatar: "/pets/dog-rocky.jpg", rating: 5, quote: "Verified profiles meant zero creeps and zero fakes. Just real pet parents who love their dogs." },
-  { name: "Kavya R.", pet: "Nova", city: "Bengaluru", avatar: "/pets/cat-nova.jpg", rating: 5, quote: "My anti-social cat now greets guests at the door. Never thought an app could do that. 🐈" },
-  { name: "Arjun N.", pet: "Bruno", city: "Bengaluru", avatar: "/pets/dog-bruno.jpg", rating: 5, quote: "Senior-dog friendly. Bruno found a buddy who walks at his pace. The Sunday Squad is everything." },
-];
+// NOTE: the curated TESTIMONIALS array that used to live here was removed before
+// public launch. They were invented quotes attributed to named people with
+// 5-star ratings, rendered under the heading "What our members say" — a
+// misleading commercial claim under the Consumer Protection Act, 2019, the CCPA
+// Guidelines, 2022 and the ASCI code. The homepage now renders only genuine,
+// admin-approved member submissions, and hides the section entirely when there
+// are none. Do not reintroduce placeholder testimonials.

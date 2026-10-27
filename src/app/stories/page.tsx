@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Happy Tails — heart-warming pet stories from PawsPair",
   description:
-    "Real-feeling little stories of dogs and cats who found friendship, playdates, family and love on PawsPair — India's verified pet matchmaking club.",
+    "Illustrative little stories of dogs and cats finding friendship, playdates and family on PawsPair — India's pet matchmaking club — plus genuine stories submitted by our members.",
   alternates: { canonical: "/stories" },
 };
 
@@ -36,8 +36,13 @@ export default async function Stories(props: { searchParams: Promise<{ submitted
             <span className="eyebrow">Happy Tails 🐾</span>
             <h1 className="h-sec" style={{ margin: "10px 0 8px" }}>Little stories, big hearts</h1>
             <p className="lead" style={{ maxWidth: 620, margin: "0 auto" }}>
-              Every match on PawsPair is a tiny love story waiting to happen. Here are a few of our favourites —
-              grab a chai, give your pet a cuddle, and have a read. 💛
+              Every match on PawsPair is a tiny love story waiting to happen. The stories below are ones we
+              wrote to show the kind of friendships we are building for — grab a chai, give your pet a cuddle,
+              and have a read. 💛
+            </p>
+            <p className="muted" style={{ fontSize: ".85rem", maxWidth: 620, margin: "10px auto 0" }}>
+              These are illustrative stories written by the PawsPair team, not accounts of real members.
+              Genuine member stories appear further down, under “From our community”.
             </p>
           </div>
 

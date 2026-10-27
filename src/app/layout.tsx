@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     template: "%s · PawsPair",
   },
   description:
-    "India's verified, DPDP-compliant pet matchmaking app. Find safe dog & cat playdates, friendships and health-checked, family planning matches near you — with ID verification, maps and encrypted chat.",
+    "India's DPDP-compliant pet matchmaking app. Find safe dog & cat playdates, friendships and health-checked family planning matches near you — with ID collected at signup, maps and encrypted chat.",
   keywords: [
     "pet matchmaking India", "companion for your dog", "find a companion for my dog", "pet family planning",
     "pet family planning India", "pet dating app India", "dog playdate app", "cat matchmaking",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     url: SITE_URL,
     title: "PawsPair — India's Verified Pet Matchmaking",
     description:
-      "Safe playdates, lifelong friends and family planning matches for your dog or cat — verified members only.",
+      "Safe playdates, lifelong friends and family planning matches for your dog or cat — members only, now in beta.",
     images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "PawsPair — verified pet matchmaking in India" }],
   },
   twitter: {

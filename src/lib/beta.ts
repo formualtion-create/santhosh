@@ -7,6 +7,16 @@ export function isBeta(): boolean {
   return process.env.NEXT_PUBLIC_BETA !== "0";
 }
 
+// Whether identity verification is actually performed by a licensed KYC
+// provider. Today /api/verify is a simulation and beta signups are auto-marked
+// VERIFIED, so nothing is really checked — which makes "identity-verified
+// members" a false claim (and a safety claim, since members meet in person).
+// Public copy must stay honest until a provider is wired up: set
+// KYC_PROVIDER_LIVE="1" only once /api/verify is a real provider callback.
+export function idVerificationLive(): boolean {
+  return process.env.KYC_PROVIDER_LIVE === "1";
+}
+
 // Whether signup requires an invite code. True only when BETA_INVITE_CODE is set.
 export function betaInviteRequired(): boolean {
   return !!(process.env.BETA_INVITE_CODE && process.env.BETA_INVITE_CODE.trim());

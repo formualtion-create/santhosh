@@ -26,7 +26,7 @@ export async function generateMetadata(props: { params: Promise<{ city: string }
 const cityFaqs = (city: string) => [
   { q: `Is PawsPair available in ${city}?`, a: `Yes — PawsPair has verified pet parents across ${city}. Create a free profile, get verified, and discover compatible dogs and cats near you on the map.` },
   { q: `How do I find dog playdates in ${city}?`, a: `Sign up, set your pet's intent to 'Playdates', and PawScore matching shows verified, nearby dogs in ${city} sorted by distance and compatibility.` },
-  { q: `Is it safe to meet pets in ${city}?`, a: `Every member is identity-verified, chats are encrypted, and you can report or block anyone. PawsPair suggests safe, public meeting spots and is DPDP Act 2023 compliant.` },
+  { q: `Is it safe to meet pets in ${city}?`, a: `Every member submits a government-ID reference at signup, chats are encrypted, and you can report or block anyone. Full third-party ID verification is rolling out during our beta, so always follow our Safety Centre guidance when meeting someone. PawsPair is DPDP Act 2023 compliant.` },
 ];
 
 export default async function CityPage(props: { params: Promise<{ city: string }> }) {
@@ -60,7 +60,7 @@ export default async function CityPage(props: { params: Promise<{ city: string }
           </h1>
           <p className="lead" style={{ marginBottom: 18 }}>
             Find verified dogs and cats near you in {city} for safe playdates, lifelong friendships and family-planning
-            matches. Identity-verified members only, with maps, smart filters and encrypted chat.
+            matches. Members only, with maps, smart filters and encrypted chat.
           </p>
           <div className="row" style={{ gap: 12, marginBottom: 22 }}>
             <Link href="/signup" className="btn btn-primary btn-lg">Find matches in {city}</Link>
@@ -75,7 +75,7 @@ export default async function CityPage(props: { params: Promise<{ city: string }
           <h2 className="h-sec" style={{ fontSize: "1.5rem", marginBottom: 12 }}>Why pet parents in {city} choose PawsPair</h2>
           <div className="grid g3">
             {[
-              ["🛡️", "Verified members", `Every pet parent in ${city} is identity-verified, so every match is genuine.`],
+              ["🛡️", "ID on file", `Every pet parent in ${city} submits a government-ID reference when they join.`],
               ["📍", "Nearby on the map", `See compatible dogs and cats across ${city} on an interactive map, filtered by distance.`],
               ["💬", "Safe & private", "Encrypted chat, report & block, and DPDP-compliant data protection."],
             ].map(([e, t, d]) => (
