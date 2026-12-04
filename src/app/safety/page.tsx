@@ -45,7 +45,7 @@ export default async function Safety() {
 
           <Card icon="🛡" title="Look for trust badges">
             <p style={{ marginBottom: 10 }}>
-              Every member can earn badges that confirm who they are — <b>Email</b>, <b>Phone</b>,
+              Every member can earn badges that build a picture of who they are — <b>Email</b>, <b>Phone</b>,
               <b> Government ID</b>, a live <b>Selfie</b>, <b>Location</b>, <b>Social</b>, plus pet
               <b> Health</b> and <b>Microchip</b> badges. Documents stay private; you only see the badge.
             </p>
@@ -56,7 +56,7 @@ export default async function Safety() {
             </p>
             <UL items={[
               <>Prefer members with an <b>ID</b> and <b>Selfie</b> badge — they&apos;ve given us more to go on than most.</>,
-              <>A <b>Prime</b> trust tier means ID + selfie + phone + a verified pet.</>,
+              <>A <b>Prime</b> trust tier means ID + selfie + phone + a pet health or microchip badge.</>,
               <>You can raise your own trust anytime in the <Link href="/verify" className="text-acc" style={{ fontWeight: 700 }}>Verification Center</Link>.</>,
             ]} />
           </Card>

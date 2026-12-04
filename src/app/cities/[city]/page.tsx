@@ -17,15 +17,15 @@ export async function generateMetadata(props: { params: Promise<{ city: string }
   if (!city) return {};
   return {
     title: `Pet Matchmaking in ${city} — Dog & Cat Playdates Near You`,
-    description: `Find verified dogs and cats in ${city} for safe playdates, friendships and family-planning matches. Identity-verified members, maps, filters and encrypted chat. Join PawsPair free.`,
+    description: `Find dogs and cats in ${city} for safe playdates, friendships and family-planning matches. Government-ID reference at signup, maps, filters and encrypted chat. Join PawsPair free.`,
     alternates: { canonical: `/cities/${citySlug(city)}` },
     openGraph: { title: `Pet Matchmaking in ${city} — PawsPair`, url: `${SITE_URL}/cities/${citySlug(city)}`, images: ["/og.jpg"] },
   };
 }
 
 const cityFaqs = (city: string) => [
-  { q: `Is PawsPair available in ${city}?`, a: `Yes — PawsPair has verified pet parents across ${city}. Create a free profile, get verified, and discover compatible dogs and cats near you on the map.` },
-  { q: `How do I find dog playdates in ${city}?`, a: `Sign up, set your pet's intent to 'Playdates', and PawScore matching shows verified, nearby dogs in ${city} sorted by distance and compatibility.` },
+  { q: `Is PawsPair available in ${city}?`, a: `Yes — PawsPair welcomes pet parents across ${city}. Create a free profile, confirm your email, and discover compatible dogs and cats near you on the map.` },
+  { q: `How do I find dog playdates in ${city}?`, a: `Sign up, set your pet's intent to 'Playdates', and PawScore matching shows nearby dogs in ${city} sorted by distance and compatibility.` },
   { q: `Is it safe to meet pets in ${city}?`, a: `Every member submits a government-ID reference at signup, chats are encrypted, and you can report or block anyone. Full third-party ID verification is rolling out during our beta, so always follow our Safety Centre guidance when meeting someone. PawsPair is DPDP Act 2023 compliant.` },
 ];
 
@@ -59,7 +59,7 @@ export default async function CityPage(props: { params: Promise<{ city: string }
             Pet matchmaking in <span className="text-grad">{city}</span>
           </h1>
           <p className="lead" style={{ marginBottom: 18 }}>
-            Find verified dogs and cats near you in {city} for safe playdates, lifelong friendships and family-planning
+            Find dogs and cats near you in {city} for safe playdates, lifelong friendships and family-planning
             matches. Members only, with maps, smart filters and encrypted chat.
           </p>
           <div className="row" style={{ gap: 12, marginBottom: 22 }}>

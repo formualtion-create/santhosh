@@ -61,6 +61,7 @@ users — worth a review before a public launch.
 | Happy Tails and the member photo strip labelled as illustrative | `src/app/page.tsx`, `src/app/stories/page.tsx` |
 | Seeded demo "testimonials" changed `APPROVED` → `PENDING` so they can't pose as real feedback | `prisma/seed.mjs` |
 | "Identity-verified" claims softened to what is actually true, across home / layout / cities / safety / signup | 6 files |
+| Remaining "verified" copy swept (4 Dec 2026): site / Open Graph / Twitter titles, PWA manifest, Service JSON-LD, login / city / stories / membership copy, "How it works" step 2, trust-badge labels; the "Verified" trust tier now displays as "ID on file" | 19 files |
 | Demo credential hint removed from the login page | `src/app/login/page.tsx` |
 | `?invite=` no longer shows "✓ applied" for an invalid code | `src/app/signup/page.tsx` |
 | Missing env vars documented | `.env.example` |
@@ -135,3 +136,5 @@ npm audit --omit=dev
 | In-memory rate limiting | Needs a Redis provider decision |
 | No analytics / error monitoring | Needs a vendor choice |
 | Razorpay simulated | Depends on whether the beta charges money |
+| Terms of Use still say members complete identity verification "through a licensed verification provider" | Legal wording is yours / your lawyer's to change; the product does not do this yet |
+| 3 seeded demo testimonials (Farah K., Rohit & Tara, Aishwarya M.) are `APPROVED` in the production DB and show on the home marquee as member feedback | Left by the old auto-seeding build command; press Reject on each in `/admin` (needs the admin login — see `ADMIN_SEED_PASSWORD`) or clear them with a one-off DB script |

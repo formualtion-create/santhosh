@@ -8,7 +8,7 @@ export function TrustLevelChip({ user, pet }: { user: U; pet?: P }) {
   const level = trustLevel(user, pet);
   if (level === "New") return null;
   const s = TRUST_LEVEL_STYLE[level];
-  return <span className={"chip " + s.chip} title={s.blurb}>🛡 {level}</span>;
+  return <span className={"chip " + s.chip} title={s.blurb}>🛡 {s.name}</span>;
 }
 
 // Row of badges. `showAll` includes not-yet-earned ones (greyed) for the owner's view.

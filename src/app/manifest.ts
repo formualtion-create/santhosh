@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "PawsPair — Verified Pet Matchmaking",
+    name: "PawsPair — Pet Matchmaking",
     short_name: "PawsPair",
     description:
-      "India's verified pet matchmaking app. Find safe playdates, friends and family-planning matches for your dog or cat.",
+      "India's members-only pet matchmaking app. Find safe playdates, friends and family-planning matches for your dog or cat.",
     start_url: "/dashboard",
     scope: "/",
     display: "standalone",

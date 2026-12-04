@@ -28,7 +28,7 @@ export function Logo() {
 
 export function VerifiedTick() {
   return (
-    <span className="tick" title="Verified">
+    <span className="tick" title="ID on file">
       <svg viewBox="0 0 24 24">
         <path d="M5 13l4 4L19 7" />
       </svg>
@@ -62,7 +62,7 @@ export function Footer() {
             <Logo /> Paws<b style={{ color: "var(--secondary)" }}>Pair</b>
           </div>
           <p style={{ color: "#a9c9bb", fontSize: ".9rem", marginTop: 10 }}>
-            India&apos;s verified, DPDP-compliant pet matchmaking club. Safe, curated, joyful connections.
+            India&apos;s DPDP-compliant pet matchmaking club. Safe, curated, joyful connections.
           </p>
         </div>
         <div>

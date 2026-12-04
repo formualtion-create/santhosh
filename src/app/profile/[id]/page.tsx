@@ -113,7 +113,7 @@ export default async function Profile(
                 </div>
 
                 <div className="pf-section">
-                  <div className="pf-section__label">Verified badges</div>
+                  <div className="pf-section__label">Trust badges</div>
                   <BadgeRow user={pet.user} pet={petPet} />
                 </div>
               </div>

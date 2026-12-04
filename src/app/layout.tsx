@@ -13,7 +13,7 @@ import { isBeta } from "@/lib/beta";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "PawsPair — Verified Pet Matchmaking in India | Playdates, Friends & Family Planning",
+    default: "PawsPair — Pet Matchmaking in India | Playdates, Friends & Family Planning",
     template: "%s · PawsPair",
   },
   description:
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   keywords: [
     "pet matchmaking India", "companion for your dog", "find a companion for my dog", "pet family planning",
     "pet family planning India", "pet dating app India", "dog playdate app", "cat matchmaking",
-    "verified pet parents", "pet community India", "KCI registered dogs", "dog socialisation",
+    "pet playdates India", "pet community India", "KCI registered dogs", "dog socialisation",
   ],
   applicationName: SITE_NAME,
   authors: [{ name: SITE_NAME }],
@@ -32,15 +32,15 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     locale: "en_IN",
     url: SITE_URL,
-    title: "PawsPair — India's Verified Pet Matchmaking",
+    title: "PawsPair — Pet Matchmaking in India",
     description:
       "Safe playdates, lifelong friends and family planning matches for your dog or cat — members only, now in beta.",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "PawsPair — verified pet matchmaking in India" }],
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "PawsPair — pet matchmaking in India" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "PawsPair — India's Verified Pet Matchmaking",
-    description: "Verified playdates, friends & family planning matches for your dog or cat.",
+    title: "PawsPair — Pet Matchmaking in India",
+    description: "Safe playdates, friends & family planning matches for your dog or cat — now in beta.",
     images: ["/og.jpg"],
   },
   robots: {

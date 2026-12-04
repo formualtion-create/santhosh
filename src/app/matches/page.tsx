@@ -45,7 +45,7 @@ export default async function Matches() {
               <div style={{ fontSize: 52, marginBottom: 10 }}>🐾</div>
               <h3 style={{ fontSize: "1.25rem" }}>No matches yet</h3>
               <p className="muted" style={{ marginTop: 8, maxWidth: 380, marginInline: "auto" }}>
-                When you and another verified member like each other, your conversation opens up right here. Start by discovering companions near you.
+                When you and another member like each other, your conversation opens up right here. Start by discovering companions near you.
               </p>
               <Link href="/dashboard" className="btn btn-primary btn-lg" style={{ marginTop: 18 }}>Discover companions →</Link>
             </div>
@@ -69,7 +69,7 @@ export default async function Matches() {
                       <div className="matchrow__body">
                         <div className="matchrow__top">
                           <b className="matchrow__name">{name}</b>
-                          <span className="matchrow__vf" title="Verified member">✓</span>
+                          <span className="matchrow__vf" title="ID on file">✓</span>
                           <span className="matchrow__sp">{species}</span>
                           <span className="matchrow__time">{lm ? relTime(lm.createdAt) : ""}</span>
                         </div>

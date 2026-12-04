@@ -82,9 +82,9 @@ export default async function Dashboard(props: { searchParams: Promise<Record<st
           <div className="spread" style={{ marginBottom: 22 }}>
             <div>
               <h1 className="h-sec">Discover companions</h1>
-              <p className="muted">Verified pets near {user.city} 🐾</p>
+              <p className="muted">Pets near {user.city} 🐾</p>
             </div>
-            <span className="badge-verified"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg> Verified member</span>
+            <span className="badge-verified"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg> ID on file</span>
           </div>
 
           <div className="dash">

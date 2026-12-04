@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Log in",
-  description: "Log in to your PawsPair account to discover verified pet matches, view your matches and chat.",
+  description: "Log in to your PawsPair account to discover pet matches, view your matches and chat.",
   alternates: { canonical: "/login" },
 };
 

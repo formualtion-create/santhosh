@@ -39,7 +39,7 @@ export default async function Account(props: { searchParams: Promise<Record<stri
             <div className="spread">
               <h3>Profile</h3>
               <span className={"chip " + (user.kycStatus === "VERIFIED" ? "acc" : "honey")}>
-                {user.kycStatus === "VERIFIED" ? "✓ Verified" : "Verification " + user.kycStatus.toLowerCase().replace("_", " ")}
+                {user.kycStatus === "VERIFIED" ? "✓ ID on file" : "Verification " + user.kycStatus.toLowerCase().replace("_", " ")}
               </span>
             </div>
             <div className="grid g2" style={{ marginTop: 14, gap: 12 }}>

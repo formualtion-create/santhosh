@@ -15,5 +15,5 @@ export async function POST(req: NextRequest) {
     data: { kycStatus: "VERIFIED", verifiedAt: new Date(), locationVerified: true },
   });
   // Stay in the Verification Center so members can earn more trust badges.
-  return NextResponse.redirect(new URL("/verify?done=Government+ID+verified", req.url), 303);
+  return NextResponse.redirect(new URL("/verify?done=Government+ID+reference+recorded", req.url), 303);
 }

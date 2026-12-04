@@ -117,7 +117,7 @@ export default async function Stories(props: { searchParams: Promise<{ submitted
 
           <div className="card center" style={{ marginTop: 34, background: "linear-gradient(135deg,var(--secondary),var(--primary))", color: "#fff" }}>
             <h2 style={{ color: "#fff", marginBottom: 6 }}>Your pet&apos;s story starts here 🐾</h2>
-            <p style={{ color: "#fff", opacity: .92, marginBottom: 16 }}>Join thousands of verified pet parents and find your companion&apos;s best friend.</p>
+            <p style={{ color: "#fff", opacity: .92, marginBottom: 16 }}>Join pet parents across India and find your companion&apos;s best friend.</p>
             <Link href="/signup" className="btn btn-lg" style={{ background: "#fff", color: "var(--primary-600)", fontWeight: 800 }}>Create your free profile</Link>
           </div>
 

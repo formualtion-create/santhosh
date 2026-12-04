@@ -9,10 +9,10 @@ import StatBand from "@/components/StatBand";
 import ScrollReveal from "@/components/ScrollReveal";
 
 const FAQS = [
-  { q: "Is PawsPair available in my city?", a: "Yes — PawsPair connects verified pet parents across Bengaluru, Mumbai, Delhi, Pune, Hyderabad, Chennai and more, with new cities added regularly." },
-  { q: "How do I find a companion for my dog or cat?", a: "Create a verified profile, set your intent to ‘family planning’, and PawScore matching shows health-checked, compatible pets near you. All family planning follows AWBI guidelines and the Prevention of Cruelty to Animals Act, 1960." },
+  { q: "Is PawsPair available in my city?", a: "Yes — PawsPair connects pet parents across Bengaluru, Mumbai, Delhi, Pune, Hyderabad, Chennai and more, with new cities added regularly." },
+  { q: "How do I find a companion for my dog or cat?", a: "Create a profile, set your intent to ‘family planning’, and PawScore matching shows health-checked, compatible pets near you. All family planning follows AWBI guidelines and the Prevention of Cruelty to Animals Act, 1960." },
   { q: "Is PawsPair safe?", a: "Every member submits a government-ID reference and a verified email address at signup, and we store only a masked reference — never a full ID number. Full third-party ID verification is being rolled out during our beta, so treat the blue tick as ‘ID submitted’, not ‘ID confirmed’, and always follow our Safety Centre guidance when meeting someone. Conversations are encrypted, you can report or block anyone, and PawsPair is compliant with the Digital Personal Data Protection (DPDP) Act, 2023." },
-  { q: "Is PawsPair free to use?", a: "Yes — the Sniff plan is free forever and includes a verified profile, daily matches and encrypted chat. Paid plans (Fetch and Pedigree) add unlimited matches and family-planning tools." },
+  { q: "Is PawsPair free to use?", a: "Yes — the Sniff plan is free forever and includes a pet profile, daily matches and encrypted chat. Paid plans (Fetch and Pedigree) add unlimited matches and family-planning tools." },
   { q: "Can I find playdates and friends, not just family planning?", a: "Absolutely. Most members use PawsPair for safe playdates and lifelong friendships for their dogs and cats — choose your intent when you sign up." },
 ];
 
@@ -54,7 +54,7 @@ export default async function Home() {
               Every pet deserves a <span className="text-grad">best friend</span>
             </h1>
             <p className="lead" style={{ marginBottom: 26, maxWidth: 560 }}>
-              PawsPair is India&apos;s verified pet matchmaking club — for safe playdates, lifelong friendships and
+              PawsPair is India&apos;s members-only pet matchmaking club — for safe playdates, lifelong friendships and
               responsible family planning. Make a little profile for your dog or cat and find their person, their
               playmate, or their whole pack nearby. Because love has paws, and care has a heartbeat. 🐾
             </p>
@@ -71,9 +71,9 @@ export default async function Home() {
           <div className="card hero-card">
             <h2 style={{ marginBottom: 14, fontSize: "1.3rem" }}>How PawsPair works</h2>
             {[
-              ["1", "Create your profile", "Owner + pet details, location and a verification document."],
-              ["2", "Get verified", "We confirm your identity and award the trusted blue tick."],
-              ["3", "Discover & filter", "Browse verified pets near you on the map, filtered to your needs."],
+              ["1", "Create your profile", "Owner + pet details, location and a government-ID reference (kept masked)."],
+              ["2", "Confirm your email", "Enter the 6-digit code we send you. Full ID checks switch on before public launch."],
+              ["3", "Discover & filter", "Browse pets near you on the map, filtered to your needs."],
               ["4", "Connect safely", "Encrypted, consent-first introductions with full data control."],
             ].map(([n, t, d]) => (
               <div key={n} style={{ display: "flex", gap: 14, padding: "12px 0", borderBottom: "1px solid var(--border)" }}>
@@ -99,7 +99,7 @@ export default async function Home() {
               <span className="eyebrow">See it in action ✨</span>
               <h2 className="h-sec" style={{ marginTop: 6 }}>Swipe. Match. Meet.</h2>
               <p className="lead" style={{ margin: "10px 0 18px", maxWidth: 460 }}>
-                Browse verified pets near you, swipe right on the ones you love, and when it&apos;s mutual you unlock a private,
+                Browse pets near you, swipe right on the ones you love, and when it&apos;s mutual you unlock a private,
                 encrypted chat. Finding your pet&apos;s next best friend feels less like paperwork — and more like play.
               </p>
               <div className="row">
@@ -219,7 +219,7 @@ export default async function Home() {
           <h2 className="h-sec" style={{ marginBottom: 12 }}>The trusted pet matchmaking &amp; companion community in India</h2>
           <p className="muted" style={{ marginBottom: 12 }}>
             Whether you&apos;re looking for a <strong>dog playdate</strong>, a feline friend, or a responsible, health-checked
-            <strong> compatible companion match</strong>, PawsPair brings verified pet parents together safely. Set your pet&apos;s temperament,
+            <strong> compatible companion match</strong>, PawsPair brings pet parents together safely. Set your pet&apos;s temperament,
             energy and intent, and our PawScore™ matching surfaces compatible dogs and cats nearby — sorted by best match or distance.
           </p>
           <p className="muted" style={{ marginBottom: 12 }}>

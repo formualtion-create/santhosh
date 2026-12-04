@@ -29,8 +29,8 @@ export function getBadges(user: UserLike, pet?: PetLike): Badge[] {
     { key: "phone", group: "owner", icon: "📱", short: "Phone", label: "Phone verified",
       desc: "Active, owned mobile number", how: "Enter the code sent to your mobile.",
       earned: !!user.phoneVerified },
-    { key: "id", group: "owner", icon: "🪪", short: "ID", label: "Government ID verified",
-      desc: "Identity confirmed against a government ID", how: "Verify your Aadhaar / Passport / DL.",
+    { key: "id", group: "owner", icon: "🪪", short: "ID", label: "Government ID on file",
+      desc: "A masked government-ID reference is on file (third-party checks arrive at launch)", how: "Add your Aadhaar / Passport / DL reference.",
       earned: user.kycStatus === "VERIFIED" },
     { key: "selfie", group: "owner", icon: "🤳", short: "Selfie", label: "Photo verified",
       desc: "A live selfie matched the account owner", how: "Take a quick live selfie to prove it's you.",
@@ -72,9 +72,11 @@ export function trustLevel(user: UserLike, pet?: PetLike): TrustLevel {
   return "New";
 }
 
-export const TRUST_LEVEL_STYLE: Record<TrustLevel, { chip: string; blurb: string }> = {
-  New:      { chip: "honey", blurb: "Getting started" },
-  Verified: { chip: "acc",   blurb: "ID-verified member" },
-  Trusted:  { chip: "acc",   blurb: "Multiple checks passed" },
-  Prime:    { chip: "green", blurb: "Our highest trust tier" },
+// `name` is the member-facing label. The "Verified" tier reads "ID on file" until
+// a licensed KYC provider is live (see idVerificationLive in lib/beta.ts).
+export const TRUST_LEVEL_STYLE: Record<TrustLevel, { name: string; chip: string; blurb: string }> = {
+  New:      { name: "New",        chip: "honey", blurb: "Getting started" },
+  Verified: { name: "ID on file", chip: "acc",   blurb: "ID reference on file" },
+  Trusted:  { name: "Trusted",    chip: "acc",   blurb: "Multiple checks passed" },
+  Prime:    { name: "Prime",      chip: "green", blurb: "Our highest trust tier" },
 };

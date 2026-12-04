@@ -49,7 +49,7 @@ export const serviceJsonLd = {
   areaServed: CITIES.map((c) => ({ "@type": "City", name: c })),
   audience: { "@type": "Audience", audienceType: "Pet parents in India" },
   description:
-    "Find verified dogs and cats near you for playdates, friendships and KCI-aware, health-checked family planning — with identity verification and encrypted chat.",
+    "Find dogs and cats near you for playdates, friendships and KCI-aware, health-checked family planning — with a government-ID reference collected at signup and encrypted chat.",
 };
 
 export function faqJsonLd(faqs: { q: string; a: string }[]) {

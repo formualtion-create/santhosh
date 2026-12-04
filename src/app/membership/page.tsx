@@ -6,9 +6,9 @@ import { razorpayEnabled } from "@/lib/razorpay";
 import { isBeta } from "@/lib/beta";
 
 const PLANS = [
-  { id: "SNIFF", name: "Sniff", price: "Free", sub: "forever", emoji: "🐾", feats: ["1 verified pet profile", "15 introductions / day", "Daily Paw of the Day", "Encrypted conversations"] },
+  { id: "SNIFF", name: "Sniff", price: "Free", sub: "forever", emoji: "🐾", feats: ["1 pet profile", "15 introductions / day", "Daily Paw of the Day", "Encrypted conversations"] },
   { id: "FETCH", name: "Fetch", price: "₹499", sub: "/month", emoji: "⭐", popular: true, feats: ["Everything in Sniff", "Unlimited introductions", "See who liked you", "Advanced filters & boost", "Spotlights & travel mode"] },
-  { id: "PEDIGREE", name: "Pedigree", price: "₹1,299", sub: "/month", emoji: "👑", feats: ["Everything in Fetch", "Up to 5 pet profiles", "Verified pro badge", "Concierge family-planning support", "Premier placement"] },
+  { id: "PEDIGREE", name: "Pedigree", price: "₹1,299", sub: "/month", emoji: "👑", feats: ["Everything in Fetch", "Up to 5 pet profiles", "Professional badge", "Concierge family-planning support", "Premier placement"] },
 ];
 
 export default async function Membership(props: { searchParams: Promise<{ ok?: string; error?: string }> }) {

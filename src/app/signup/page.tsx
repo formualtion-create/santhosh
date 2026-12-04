@@ -67,9 +67,9 @@ export default async function Signup(props: { searchParams: Promise<{ error?: st
             </div>
             <LocationPicker />
 
-            <h3 style={{ margin: "20px 0 14px" }}>3 · Identity verification</h3>
+            <h3 style={{ margin: "20px 0 14px" }}>3 · Government-ID reference</h3>
             <p className="hint" style={{ marginTop: -6, marginBottom: 12 }}>
-              We verify every member for everyone&apos;s safety. We store only a masked reference — never your full ID number.
+              Every member records a government-ID reference for everyone&apos;s safety. We store only a masked reference — never your full ID number. Third-party ID verification switches on before public launch.
             </p>
             <div className="fg2">
               <div className="field">

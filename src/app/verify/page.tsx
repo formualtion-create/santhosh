@@ -45,13 +45,13 @@ export default async function Verify(props: { searchParams: Promise<{ done?: str
               <div>
                 <div className="muted" style={{ fontSize: ".78rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: ".5px" }}>Your trust level</div>
                 <div style={{ fontSize: "1.4rem", fontWeight: 800, color: "var(--fg)", marginTop: 2 }}>
-                  🛡 {level} <span className="muted" style={{ fontSize: ".9rem", fontWeight: 600 }}>· {TRUST_LEVEL_STYLE[level].blurb}</span>
+                  🛡 {TRUST_LEVEL_STYLE[level].name} <span className="muted" style={{ fontSize: ".9rem", fontWeight: 600 }}>· {TRUST_LEVEL_STYLE[level].blurb}</span>
                 </div>
               </div>
               <span className={"chip " + TRUST_LEVEL_STYLE[level].chip} style={{ fontSize: "1rem" }}>{earned}/{badges.length} badges</span>
             </div>
             <div className="tprog" style={{ marginTop: 14 }}><span style={{ width: pct + "%" }} /></div>
-            {!idDone && <p className="muted" style={{ fontSize: ".88rem", marginTop: 12 }}>🔑 Verify your <b>Government ID</b> to unlock browsing &amp; matches.</p>}
+            {!idDone && <p className="muted" style={{ fontSize: ".88rem", marginTop: 12 }}>🔑 Add your <b>Government ID</b> reference to unlock browsing &amp; matches.</p>}
           </div>
 
           {idDone && (
