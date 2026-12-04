@@ -1,4 +1,4 @@
-import nodemailer from "nodemailer";
+import nodemailer, { type Transporter } from "nodemailer";
 import { escapeHtml } from "./security";
 
 // Transactional email. Two providers, both env-gated (no-op until configured):
@@ -14,7 +14,7 @@ export function emailEnabled() {
   return !!((GMAIL_USER && GMAIL_PASS) || RESEND_KEY);
 }
 
-let transporter: nodemailer.Transporter | null = null;
+let transporter: Transporter | null = null;
 function gmailTransport() {
   if (!transporter) {
     transporter = nodemailer.createTransport({

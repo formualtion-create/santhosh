@@ -32,9 +32,9 @@ export const signupSchema = z.object({
   favActivity: z.string().max(80).optional(),
   vaccinated: z.coerce.boolean().optional(),
   // consent — DPDP Act 2023
-  consentDPDP: z.literal("on", { errorMap: () => ({ message: "Consent is required to create an account" }) }),
-  acceptTerms: z.literal("on", { errorMap: () => ({ message: "You must accept the Terms" }) }),
-  acceptDeclaration: z.literal("on", { errorMap: () => ({ message: "You must accept the Declaration to continue" }) }),
+  consentDPDP: z.literal("on", { error: "Consent is required to create an account" }),
+  acceptTerms: z.literal("on", { error: "You must accept the Terms" }),
+  acceptDeclaration: z.literal("on", { error: "You must accept the Declaration to continue" }),
   consentMarketing: z.string().optional(),
 });
 
